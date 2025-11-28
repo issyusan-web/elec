@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Elec List</title>
+<link th:href="@{/css/style.css}" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<table border="1">
+			<tr>
+				<th>id</th>
+				<th>name</th>
+				<th>password</th>
+				<th>address</th>
+				<th>phone</th>
+				<th>mail</th>
+				<th>privilege</th>
+			</tr>
+			<tr th:each="elec:${elecList}">
+				<td th:text="${elec.id}"></td>
+				<td th:text="${elec.name}"></td>
+				<td th:text="${elec.password}"></td>
+				<td th:text="${elec.address}"></td>
+				<td th:text="${elec.phone}"></td>
+				<td th:text="${elec.mail}"></td>
+				<td th:text="${elec.privilege == 1 ? '管理者':'一般'}"></td>
+			</tr>
+		</table>
+</body>
+</html>
